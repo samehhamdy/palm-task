@@ -130,7 +130,7 @@ Ensure you have the following installed on your machine:
 | **Composer** | `>= 2.0` | `2.10.2` |
 | **Node.js** | `>= 20.0` | `v22.19.0` |
 | **npm** | `>= 9.0` | `10.9.3` |
-| **SQLite** | `>= 3.0` | Built-in |
+| **MySQL** | `>= 8.0` | `8.3.0` |
 
 ---
 
@@ -165,13 +165,16 @@ cd scraper-app/backend
 # 1. Install dependencies (if not already installed)
 composer install
 
-# 2. Run migrations
+# 2. Setup MySQL database
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS scraper_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+# 3. Run migrations
 php artisan migrate
 
-# 3. Run tests (optional)
+# 4. Run tests (optional)
 php artisan test
 
-# 4. Start server
+# 5. Start server
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 > Running at: `http://localhost:8000`  
@@ -278,7 +281,7 @@ URL → UrlNormalizer → HttpFetcherManager → UniversalCompositeParser → Sc
 ## ✨ Features Checklist
 
 - [x] **Laravel 13 Backend**:
-  - [x] SQLite database with `products` table.
+  - [x] MySQL `scraper_db` with `products` table (`id`, `title`, `price`, `currency`, `image_url`, `created_at`).
   - [x] **Repository Pattern**: `ProductRepositoryInterface` and `ProductRepository`.
   - [x] **Service Layer**: `ScraperService`, `UserAgentRotator`, `ProxyClientService`.
   - [x] **Scraper Pipeline**: Chain of Responsibility with 3 fetchers and 5 parsers.

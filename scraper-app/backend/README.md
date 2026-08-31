@@ -19,14 +19,14 @@ The backend follows enterprise clean-code architecture:
   - [`ProxyClientService`](app/Services/ProxyClientService.php): Connects to the Go proxy management microservice (`:8081`).
 
 - **Database Model**:
-  - [`Product`](app/Models/Product.php): Represents scraped products (`id`, `title`, `price`, `image_url`, `created_at`, `updated_at`).
+  - [`Product`](app/Models/Product.php): Represents scraped products (`id`, `title`, `price`, `currency`, `image_url`, `created_at`, `updated_at`).
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- PHP `>= 8.2` (PHP 8.3 recommended)
+- PHP `>= 8.3`
 - Composer `>= 2.0`
 - MySQL `>= 8.0`
 

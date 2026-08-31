@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ScraperFlow — Next.js Frontend Dashboard
+
+A responsive product dashboard built with **Next.js 16** and **React 19**, featuring real-time scraping controls, auto-refresh, and proxy health monitoring.
+
+---
+
+## Tech Stack
+
+| Technology | Version |
+|---|---|
+| Next.js | 16.3.3 |
+| React | 19.2.8 |
+| TypeScript | ^5 |
+| Vitest | ^4.1.11 |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js `>= 20.0`
+- npm `>= 9.0`
 
+### Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Development Server
+```bash
+npm run dev -- -p 3000
+```
+Open [http://localhost:3000/products](http://localhost:3000/products).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+├── app/
+│   ├── layout.tsx          ← SEO metadata & Inter font
+│   ├── page.tsx            ← Redirects to /products
+│   ├── products/page.tsx   ← Main products page
+│   └── globals.css         ← CSS design system (dark mode)
+├── components/
+│   ├── Header.tsx          ← Countdown ticker & stats
+│   ├── ScrapeBar.tsx       ← Scrape input & proxy toggle
+│   ├── ProductCard.tsx     ← Product card with image & price
+│   ├── ProductGrid.tsx     ← Responsive grid, search & sort
+│   └── ProxyStatusCard.tsx ← Go microservice telemetry
+├── config/
+│   └── presets.ts          ← Pre-configured demo URLs
+├── hooks/
+│   ├── useProductsQuery.ts ← 30s polling hook
+│   ├── useProxyHealth.ts   ← Go service health polling
+│   └── useScrapeActions.ts ← Scrape & seed action states
+├── lib/
+│   ├── api.ts              ← Centralized API client
+│   ├── format.ts           ← Price/date formatting
+│   ├── selectors.ts        ← CSS selector constants
+│   └── __tests__/          ← Vitest unit tests
+├── services/
+│   └── productService.ts   ← Product API service layer
+└── types/
+    └── product.ts          ← TypeScript type definitions
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run Vitest tests |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/products` page with live API fetch from Laravel backend
+- Responsive CSS Grid with images, titles, formatted prices
+- 30-second auto-refresh with visible countdown timer
+- Interactive URL scraper with proxy routing toggle
+- Preset URL chips (BooksToScrape, Jumia, Amazon, Noon)
+- Proxy health monitoring via Go microservice
+- Dark mode CSS design system
+- TypeScript with full type safety
